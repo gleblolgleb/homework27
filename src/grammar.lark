@@ -1,0 +1,17 @@
+start: declaration+ | declaration* value
+
+declaration: _VAR NAME ":=" value
+?value: number | array | reference
+number: NUMBER
+array: "<<" [value ("," value)*] ">>"
+reference: "@[" NAME "]"
+
+_VAR: /var(?![a-z])/
+NAME: /[a-z]+/
+NUMBER: /\d+\.\d*/
+LINE_COMMENT: /#[^\r\n]*/
+BLOCK_COMMENT: /\/\+[\s\S]*?\+\//
+%import common.WS
+%ignore WS
+%ignore LINE_COMMENT
+%ignore BLOCK_COMMENT
